@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Défi Mexico</title>
+<meta name="description" content="Réviser l'urbanisation et Mexico, centres et périphéries (géographie 4e), et préparer l'EPI sur les quartiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1126;--card:#f6efe2;--card2:#efe5d2;--ink:#1c2133;--mut:#5a5e6e;--gold:#b8862f;--gold2:#e8a11c;--ok:#2e8b57;--ko:#c0392b;--line:#ddd0b6;--mx:#1f7a5c;--mx2:#c2452d}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 50% -180px,#1f2753 0%,rgba(13,17,38,0) 70%);background-attachment:fixed;color:var(--ink);font-family:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#app{max-width:980px;margin:0 auto;padding:18px 16px 44px}
+button{font:inherit;color:inherit}
+.cond{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif}
+.card{background:var(--card);border-radius:22px;padding:24px 26px;margin:0 0 16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+@media(max-width:560px){.card{padding:18px 16px;border-radius:18px}}
+h1{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:800;font-size:clamp(36px,7vw,58px);line-height:1;margin:8px 0 12px}
+h2{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:700;font-size:25px;margin:6px 0 10px}
+h3{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:700;font-size:21px;margin:16px 0 6px}
+.kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+.lead{color:#474b5b;max-width:66ch;margin:0 0 12px}
+.lead.sm{font-size:15.5px}
+.flag{display:inline-flex;height:10px;width:54px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.flag i{flex:1}.flag i:nth-child(1){background:#1f7a5c}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#c2452d}
+.ver{text-align:center;color:#7c84a8;font-size:12.5px;margin-top:14px;letter-spacing:.06em}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:640px){.mods{grid-template-columns:1fr}}
+.mod{background:var(--card);border:0;border-radius:20px;padding:18px 20px;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.28);display:flex;gap:14px;align-items:flex-start}
+.mod:hover{transform:translateY(-2px)}
+.mod .ic{font-size:30px;line-height:1}
+.mod b{display:block;font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-size:23px;line-height:1.1;margin-bottom:3px}
+.mod small{display:block;color:var(--mut);font-size:15px}
+.mod .best{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--gold)}
+.mod.big{grid-column:1/-1;background:linear-gradient(180deg,#f0b23d,#d9941c);box-shadow:0 6px 0 #a86f12,0 12px 30px rgba(0,0,0,.28)}
+.mod.big small{color:#3a2a08}
+.mod.fiche{grid-column:1/-1;background:#1c2340;color:#f6efe2;border:2px solid #39406a}
+.mod.fiche small{color:#c9cbe0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;cursor:pointer;font-size:17px}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.btn.big{background:linear-gradient(180deg,#f0b23d,#d9941c);color:#1c2133;font-size:19px;padding:14px 28px;box-shadow:0 6px 0 #a86f12}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ico{width:44px;height:44px;border-radius:12px;border:2px solid #39406a;background:transparent;color:#fff;font-size:20px;cursor:pointer;flex:0 0 auto}
+.ttl{color:#fff;font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:700;font-size:26px}
+.prog{flex:1;height:10px;background:#272e55;border-radius:6px;overflow:hidden}
+.prog .bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:6px;transition:width .3s}
+.sc{color:#fff;font-weight:800;min-width:56px;text-align:right}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 10px}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:20px;background:#2a3160;color:#dfe3ff}
+.chip.M{background:var(--mx);color:#fff}.chip.R{background:#7e3fa0;color:#fff}
+.qn{margin-left:auto;color:#aab1d6;font-weight:700;font-size:14px}
+.qtext{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,28px);line-height:1.18}
+.hintm{color:var(--mut);font-size:15px;margin-top:6px}
+.qvis{margin-top:14px}.qvis:empty{display:none}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.olet{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--card2);font-weight:800;font-size:15px}
+.opt.sel{border-color:var(--ink)}.opt.sel .olet{background:var(--ink);color:#fff}
+.box{flex:0 0 26px;height:26px;border-radius:7px;border:2.5px solid #b9ab8c;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff}
+.opt.sel .box{background:var(--ink);border-color:var(--ink)}
+.opt.good{background:#dff1e5;border-color:var(--ok)}.opt.good .olet,.opt.good .box{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:#f8e0dc;border-color:var(--ko)}.opt.bad .olet,.opt.bad .box{background:var(--ko);color:#fff;border-color:var(--ko)}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.opt:disabled{cursor:default}
+.multi-note{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#7e3fa0;background:#f1e6f6;border-radius:10px;padding:4px 10px}
+.srt{display:grid;gap:10px;margin-top:16px}
+.srow{background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.srow .st{font-weight:600;margin-bottom:8px}
+.scats{display:flex;flex-wrap:wrap;gap:6px}
+.scat{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:14.5px;font-weight:700;cursor:pointer}
+.scat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.srow.good{border-color:var(--ok);background:#eef8f1}.srow.bad{border-color:var(--ko);background:#fcefec}
+.srow .corr{font-size:14px;font-weight:700;color:var(--ok);margin-top:6px}
+.ord{display:grid;gap:10px;margin-top:16px}
+.oitem{display:flex;align-items:center;gap:12px;text-align:left;background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600}
+.orank{flex:0 0 32px;height:32px;border-radius:50%;border:2px dashed #b9ab8c;display:grid;place-items:center;font-weight:800}
+.oitem.on{border-color:var(--ink)}.oitem.on .orank{background:var(--ink);color:#fff;border-style:solid;border-color:var(--ink)}
+.oitem.good{background:#dff1e5;border-color:var(--ok)}.oitem.bad{background:#f8e0dc;border-color:var(--ko)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.row.c{justify-content:center}
+.hint{color:var(--mut);font-size:15px}
+.expl{display:none;margin-top:16px;border-radius:16px;padding:14px 16px;background:#fff7e6;border:2px solid #ead9b5}
+.expl.show{display:block}
+.expl.okk{border-color:#9fd1b1;background:#eef8f1}.expl.noo{border-color:#e6b0a8;background:#fcefec}
+.verdict{font-weight:800;font-size:18px}.okk .verdict{color:var(--ok)}.noo .verdict{color:var(--ko)}
+.verdict span{font-weight:600;color:var(--ink)}
+.expl p{margin:8px 0 0;color:#3d4151}
+.nav{display:flex;justify-content:flex-end;margin-top:16px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.endc .big{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:800;font-size:84px;line-height:1}
+.endc .big small{font-size:38px;color:var(--mut)}
+.endc .pct{font-weight:800;color:var(--gold);font-size:22px;margin-bottom:8px}
+.rev{text-align:left;margin:16px 0 4px}
+.rev .ri{background:#fffaf0;border-left:5px solid var(--ko);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15.5px}
+.rev .ri b{display:block}
+.tabs{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:140px;border:2px solid #39406a;background:transparent;color:#dfe3ff;border-radius:14px;padding:12px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);border-color:var(--card)}
+/* schéma */
+.schwrap{background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:6px}
+.sch{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.sch .ring3{fill:#efe6d2;stroke:#c9b98f;stroke-width:1.5;stroke-dasharray:6 5}
+.sch .ring2{fill:#e6dcc4;stroke:#a8936a;stroke-width:2}
+.sch .ring1{fill:#d9c49a;stroke:#8d7445;stroke-width:2}
+.sch .rl{font:700 13px 'Barlow',sans-serif;fill:#7a6640;letter-spacing:.06em;text-transform:uppercase}
+.sch .note{font:italic 600 12px 'Barlow',sans-serif;fill:#8a7f68}
+.sch .pt{fill:#1c2133;stroke:#fff;stroke-width:2.5}
+.sch .hit{fill:rgba(0,0,0,0);cursor:pointer}
+.sch .hit:hover+.pt,.sch .pt.hov{fill:#e8a11c}
+.sch .pt.ok{fill:var(--ok)}.sch .pt.ko{fill:var(--ko)}
+.sch .ring-ok{fill:none;stroke:var(--ok);stroke-width:3}
+.sch .lb{font:800 14px 'Barlow',sans-serif;fill:#1c2133;paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}
+.sch .nord{font:800 13px 'Barlow',sans-serif;fill:#1c2133}
+/* fiches quartiers */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
+.qc{background:#fffaf0;border-radius:14px;padding:12px 14px;border-top:6px solid var(--mx)}
+.qc.per{border-top-color:var(--mx2)}
+.qc h3{margin:0 0 2px}
+.qc .z{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.qc dl{margin:8px 0 0;display:grid;gap:6px}
+.qc dt{font-weight:800;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.qc dd{margin:0;font-size:15.5px;color:#30344a}
+.ham{display:grid;gap:10px;margin-top:10px}
+.hb{border-radius:16px;padding:12px 16px;border:2px solid var(--line);background:#fffaf0}
+.hb h3{margin:0 0 6px}
+.hb ul{margin:0;padding-left:20px}
+.hb li{margin:3px 0}
+.hb.bun{background:#f6dcaa;border-color:#e2b864}.hb.meat{background:#ead2c4;border-color:#b98a70}.hb.bun2{background:#f3e3b8;border-color:#e2c56f}
+.chk li{list-style:none;margin-left:-20px}
+.chk li::before{content:"☐ ";font-weight:800}
+.voc{display:grid;gap:8px;margin-top:10px}
+.voc div{background:#fffaf0;border-radius:12px;padding:10px 12px}
+.voc b{color:var(--mx)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============ LES SIX QUARTIERS (fiche EPI) ============ */
+const QU = {
+  zocalo:{N:"Le Zócalo", zone:"Centre", x:318, y:206, dir:"au cœur du centre historique",
+    f:"Politique (gouvernement du pays), religieuse, touristique et commerciale",
+    hab:"Fonctionnaires, commerçants, vendeurs de rue, touristes",
+    voir:"Une immense place avec un drapeau géant, le Palais national (siège du pouvoir politique), la cathédrale, les ruines du Templo Mayor.",
+    enjeu:"C'est le cœur historique : Mexico est bâtie sur Tenochtitlan, l'ancienne capitale aztèque.",
+    preuve:"1er lieu de commandement : le pouvoir politique."},
+  reforma:{N:"Le Paseo de la Reforma", zone:"Centre", x:272, y:186, dir:"une grande avenue du centre, à l'ouest du Zócalo",
+    f:"Affaires (décisions économiques), internationale, touristique",
+    hab:"Employés de bureau, cadres, voyageurs d'affaires, touristes",
+    voir:"Des tours de bureaux, les sièges sociaux de grandes entreprises, des banques, des hôtels internationaux, des ambassades, l'Ange de l'Indépendance.",
+    enjeu:"On y prend des décisions économiques qui comptent pour tout le pays.",
+    preuve:"2e lieu de commandement : le pouvoir économique."},
+  coyoacan:{N:"Coyoacán", zone:"Périphérie", x:300, y:300, dir:"au sud",
+    f:"Résidentielle (habitants plutôt aisés), touristique et culturelle",
+    hab:"Familles aisées, artistes, étudiants, touristes",
+    voir:"Des maisons anciennes et colorées, des places ombragées, des cafés, des musées, dont la Casa Azul (maison de Frida Kahlo).",
+    enjeu:"Un ancien village que la ville a rattrapé en grandissant.",
+    preuve:"Preuve de l'étalement urbain : un ancien village rattrapé par la ville."},
+  iztapalapa:{N:"Iztapalapa", zone:"Périphérie", x:425, y:268, dir:"à l'est et au sud-est",
+    f:"Résidentielle populaire, petits commerces",
+    hab:"Familles modestes, travailleurs qui font de longs trajets chaque jour",
+    voir:"Un quartier très dense, de petites maisons souvent construites par leurs habitants, parfois sur des collines, des camions-citernes qui livrent l'eau.",
+    enjeu:"L'arrondissement le plus peuplé de la ville. L'eau potable y manque souvent.",
+    preuve:"Montre les inégalités : manque d'eau, trajets longs, quartiers pauvres."},
+  santafe:{N:"Santa Fe", zone:"Périphérie", x:128, y:212, dir:"à l'ouest",
+    f:"Affaires (sièges d'entreprises), commerciale, résidentielle de luxe",
+    hab:"Cadres et employés de bureau, habitants très aisés, et à côté des habitants pauvres",
+    voir:"Des tours de bureaux neuves, des centres commerciaux, des résidences de luxe fermées, et tout près des quartiers pauvres.",
+    enjeu:"Construit sur d'anciennes mines de sable et des décharges. Les contrastes y montrent la ségrégation socio-spatiale.",
+    preuve:"3e lieu de commandement (pouvoir économique) et exemple de ségrégation."},
+  sanbuena:{N:"San Buenaventura", zone:"Périphérie", x:588, y:236, dir:"loin à l'est, hors de la ville de Mexico (commune d'Ixtapaluca)",
+    f:"Résidentielle : un quartier-dortoir",
+    hab:"Familles modestes ou de classe moyenne qui ont acheté leur maison à crédit",
+    voir:"Des milliers de petites maisons identiques, alignées, construites sur d'anciens champs, peu de commerces et d'emplois.",
+    enjeu:"Les habitants font de longs trajets quotidiens pour rejoindre leur travail.",
+    preuve:"Preuve de l'étalement urbain : des lotissements remplacent les champs."}
+};
+const QORDER = ['zocalo','reforma','coyoacan','iztapalapa','santafe','sanbuena'];
+
+/* ============ MODULES ============ */
+const MODS = [
+  {id:'mots', ic:'🔤', N:"Les mots du cours", d:"Urbanisation, mégapole, étalement, ségrégation, mobilités…"},
+  {id:'quartiers', ic:'🏙️', N:"Les six quartiers de Mexico", d:"Centres et périphéries : où, quelles fonctions, qui y vit. La base de l'EPI."},
+  {id:'carte', ic:'🗺️', N:"Lire une carte", d:"L'urbanisation dans le monde : couleurs, cercles, continents."},
+  {id:'paysage', ic:'📷', N:"Lire un paysage", d:"Reconnaître les fonctions d'un espace grâce aux indices."},
+  {id:'hamburger', ic:'🍔', N:"La réponse organisée", d:"Le hamburger : trier les idées, choisir la phrase précise."}
+];
+
+/* ============ QUESTIONS ============
+   t: mcq (a = index) | multi (a = tableau) | sort (items + cats) | order (items dans le bon ordre) | schema (cible) */
+const BANK = [
+/* ---------- LES MOTS DU COURS ---------- */
+{m:'mots', t:'mcq', q:"Un pays passe de 40 % à 60 % de citadins en trente ans. Comment appelle-t-on ce phénomène ?", c:["L'urbanisation","L'étalement urbain","L'exode rural"], a:0,
+ e:"L'urbanisation, c'est la hausse de la part de la population qui vit en ville. L'exode rural (le départ des campagnes vers les villes) en est une des causes."},
+{m:'mots', t:'mcq', q:"Dans un pays de 50 millions d'habitants, 35 millions vivent en ville. Quel est son taux d'urbanisation ?", c:["70 %","35 %","50 %","15 %"], a:0,
+ e:"On divise les citadins par la population totale : 35 ÷ 50 = 0,7, soit 70 %."},
+{m:'mots', t:'mcq', q:"Un pays a un taux d'urbanisation de 25 %. Que signifie ce chiffre ?", c:["Un habitant sur quatre vit en ville","Un habitant sur quatre vit à la campagne","Le pays compte vingt-cinq grandes villes"], a:0,
+ e:"25 %, c'est un quart : un habitant sur quatre est citadin, les trois autres vivent à la campagne."},
+{m:'mots', t:'mcq', q:"Une agglomération de 3 millions d'habitants est-elle une mégapole ?", c:["Non, il faut dépasser 10 millions d'habitants","Oui, dès qu'une ville dépasse un million d'habitants","Oui, si c'est la capitale du pays"], a:0,
+ e:"Une mégapole est une agglomération de plus de 10 millions d'habitants. Être la capitale ne suffit pas."},
+{m:'mots', t:'mcq', q:"Qu'est-ce qu'une agglomération ?", c:["Une ville et les communes qui l'entourent sans coupure","Le centre historique et ses monuments anciens","L'ensemble de toutes les villes d'un même pays, petites ou grandes"], a:0,
+ e:"L'agglomération, c'est la ville-centre et toutes les communes collées à elle. Celle de Mexico déborde largement de la ville sur l'État de Mexico."},
+{m:'mots', t:'mcq', q:"Quel exemple montre l'étalement urbain ?", c:["Un village voisin est rattrapé par de nouveaux quartiers","Un vieil immeuble du centre est remplacé par une tour","Un quartier ancien du centre est rénové pour les touristes"], a:0,
+ e:"L'étalement urbain, c'est la ville qui grandit en largeur, sur les campagnes autour d'elle. Coyoacán, ancien village rattrapé par Mexico, en est un exemple."},
+{m:'mots', t:'mcq', q:"Lequel de ces déplacements est une mobilité quotidienne ?", c:["Un lycéen prend le métro chaque matin pour aller en cours","Une famille part en vacances au bord de la mer en été","Un agriculteur quitte pour toujours son village pour la ville"], a:0,
+ e:"Une mobilité quotidienne se répète chaque jour : aller au travail, à l'école, faire ses courses. Partir pour toujours, c'est une migration."},
+{m:'mots', t:'mcq', q:"Un paysan quitte définitivement son village pour s'installer à Mexico. Comment nomme-t-on ce mouvement ?", c:["L'exode rural","Une mobilité quotidienne","La gentrification"], a:0,
+ e:"L'exode rural, c'est le départ durable des habitants des campagnes vers les villes. Il a fait grandir Mexico pendant tout le XXe siècle."},
+{m:'mots', t:'mcq', q:"Qu'est-ce que la ségrégation socio-spatiale ?", c:["La séparation des habitants en quartiers différents selon leur richesse","Le regroupement de tous les bureaux et des banques dans un même quartier d'affaires","La séparation entre le centre historique et les quartiers récents"], a:0,
+ e:"Riches et pauvres vivent dans des quartiers séparés, parfois par un mur. À Santa Fe, des résidences de luxe côtoient des quartiers pauvres."},
+{m:'mots', t:'mcq', q:"Dans un vieux quartier rénové, des cafés à la mode ouvrent, les loyers montent et les habitants modestes doivent partir. De quoi s'agit-il ?", c:["De la gentrification","De la ségrégation socio-spatiale","De l'étalement urbain"], a:0,
+ e:"La gentrification : un quartier populaire devient plus cher et des habitants plus aisés remplacent peu à peu les anciens."},
+{m:'mots', t:'mcq', q:"Qu'est-ce qu'un quartier-dortoir ?", c:["Un quartier où l'on habite, mais où il y a peu d'emplois","Un quartier d'hôtels où dorment surtout des touristes","Un quartier où l'on travaille surtout la nuit, dans des usines et des entrepôts"], a:0,
+ e:"On y rentre surtout pour dormir : les emplois sont ailleurs, d'où de longs trajets chaque jour. San Buenaventura en est un exemple."},
+{m:'mots', t:'mcq', q:"Qu'appelle-t-on la périphérie d'une ville ?", c:["Les espaces autour du centre, jusqu'aux limites de la ville","Le quartier le plus ancien, autour de la place centrale","Les quartiers où se trouvent les bâtiments du gouvernement et des ministères"], a:0,
+ e:"La périphérie entoure le centre. À Mexico, elle mêle quartiers aisés, quartiers populaires, lotissements et même un quartier d'affaires (Santa Fe)."},
+{m:'mots', t:'mcq', q:"En géographie, qu'est-ce que la fonction d'un quartier ?", c:["Son activité principale : habiter, travailler, commercer…","Le nombre d'habitants qui vivent dans le quartier et leur âge moyen","Le nom que les habitants donnent à leur quartier"], a:0,
+ e:"Les principales fonctions : résidentielle, commerciale, d'affaires, politique, touristique, culturelle, industrielle."},
+{m:'mots', t:'mcq', q:"Pourquoi parle-t-on de « lieu de commandement » ?", c:["Parce qu'on y prend des décisions politiques ou économiques importantes","Parce que l'armée y installe toutes ses casernes, ses officiers et ses généraux","Parce que tous les habitants de la ville y viennent voter"], a:0,
+ e:"Mexico en compte trois : le Zócalo (pouvoir politique), le Paseo de la Reforma et Santa Fe (pouvoir économique)."},
+{m:'mots', t:'multi', q:"Quelles sont des causes de la croissance de Mexico ? (plusieurs réponses)", c:["L'exode rural","Plus de naissances que de décès","L'attraction des emplois et des services","La fermeture des écoles des villes"], a:[0,1,2],
+ e:"Mexico a grandi grâce à l'arrivée d'habitants des campagnes (exode rural), à l'excédent des naissances sur les décès et à l'attraction des emplois et des services."},
+{m:'mots', t:'multi', q:"Quelles conséquences l'étalement urbain peut-il avoir ? (plusieurs réponses)", c:["Des trajets quotidiens plus longs","Plus d'embouteillages et de pollution","Des champs remplacés par des maisons","Des habitants tous logés près de leur travail"], a:[0,1,2],
+ e:"Plus la ville s'étale, plus les habitants vivent loin des emplois : trajets longs, embouteillages, pollution, terres agricoles grignotées."},
+
+/* ---------- LES SIX QUARTIERS ---------- */
+{m:'quartiers', t:'multi', q:"Quels sont les deux quartiers du centre de Mexico étudiés en classe ?", c:["Le Zócalo","Le Paseo de la Reforma","Coyoacán","Santa Fe","Iztapalapa"], a:[0,1],
+ e:"Au centre : le Zócalo (centre historique, pouvoir politique) et le Paseo de la Reforma (avenue des affaires). Les quatre autres sont en périphérie."},
+{m:'quartiers', t:'sort', q:"Classe chaque quartier : centre ou périphérie ?", cats:["Centre","Périphérie"],
+ items:[["Le Zócalo",0],["Le Paseo de la Reforma",0],["Coyoacán",1],["Iztapalapa",1],["Santa Fe",1],["San Buenaventura",1]],
+ e:"Deux quartiers au centre, quatre en périphérie : c'est exactement le plan de ta réponse organisée."},
+{m:'quartiers', t:'mcq', q:"Tu es sur une immense place avec un drapeau géant, face au palais du gouvernement et à une cathédrale. Où es-tu ?", c:["Sur le Zócalo","Sur le Paseo de la Reforma","À Coyoacán","À Santa Fe"], a:0,
+ e:"Le Zócalo est la grande place du centre historique : le Palais national y montre le pouvoir politique du pays."},
+{m:'quartiers', t:'mcq', q:"Tu longes, au cœur de la ville, une grande avenue bordée de tours, de banques, d'hôtels internationaux et d'ambassades. Où es-tu ?", c:["Sur le Paseo de la Reforma","À Santa Fe","Sur le Zócalo","À San Buenaventura, dans l'agglomération"], a:0,
+ e:"Le piège, c'est Santa Fe, qui a aussi des tours. Mais « au cœur de la ville » : c'est le Paseo de la Reforma, au centre."},
+{m:'quartiers', t:'mcq', q:"Loin du centre, à l'ouest, tu vois des tours de bureaux neuves, des centres commerciaux et des résidences de luxe fermées. Où es-tu ?", c:["À Santa Fe","Sur le Paseo de la Reforma","À Coyoacán","À San Buenaventura"], a:0,
+ e:"Santa Fe : un quartier d'affaires en périphérie. Il prouve qu'on peut trouver un lieu de commandement hors du centre."},
+{m:'quartiers', t:'mcq', q:"Très loin du centre, tu vois des milliers de petites maisons identiques, alignées sur d'anciens champs. Où es-tu ?", c:["À San Buenaventura","À Iztapalapa, à l'est de la ville","À Coyoacán","À Santa Fe"], a:0,
+ e:"San Buenaventura, dans la commune d'Ixtapaluca : un immense lotissement construit sur des champs, preuve de l'étalement urbain."},
+{m:'quartiers', t:'mcq', q:"Tu es dans un quartier populaire très peuplé, aux petites maisons souvent construites par leurs habitants, où des camions-citernes livrent l'eau. Où es-tu ?", c:["À Iztapalapa","À San Buenaventura","À Coyoacán","Sur le Zócalo"], a:0,
+ e:"Iztapalapa est l'arrondissement le plus peuplé de la ville. L'eau y manque souvent : des camions-citernes ravitaillent une partie des habitants."},
+{m:'quartiers', t:'mcq', q:"Tu te promènes dans un ancien village aux maisons colorées, avec des places ombragées, des cafés et des musées. Où es-tu ?", c:["À Coyoacán","À Iztapalapa","Sur le Zócalo","À San Buenaventura"], a:0,
+ e:"Coyoacán, au sud : un ancien village rattrapé par la ville. On y visite la Casa Azul, la maison de Frida Kahlo."},
+{m:'quartiers', t:'mcq', q:"Quelle est la fonction dominante du Paseo de la Reforma ?", c:["Les affaires : on y prend des décisions économiques","La politique : le gouvernement du pays et les ministères y siègent","L'habitat : on y trouve surtout des logements"], a:0,
+ e:"Sièges sociaux, banques, tours de bureaux : le Paseo de la Reforma est un lieu de commandement économique."},
+{m:'quartiers', t:'mcq', q:"Quelle est la fonction dominante du Zócalo ?", c:["Politique : le gouvernement du pays y siège","Économique : les grandes entreprises y ont leur siège","Résidentielle : on y trouve surtout des logements"], a:0,
+ e:"Le Palais national, sur le Zócalo, est le siège du pouvoir politique. La place a aussi des fonctions religieuse (cathédrale) et touristique."},
+{m:'quartiers', t:'mcq', q:"Quelle est la fonction dominante de San Buenaventura ?", c:["Résidentielle : c'est un quartier-dortoir","Touristique : les visiteurs y viennent nombreux","Les affaires : on y trouve des sièges sociaux"], a:0,
+ e:"On y habite, mais il y a peu d'emplois : les habitants partent travailler loin chaque jour."},
+{m:'quartiers', t:'multi', q:"Quelles sont les fonctions de Coyoacán ? (plusieurs réponses)", c:["Résidentielle (habitants plutôt aisés)","Touristique et culturelle (musées, places)","Politique (siège du gouvernement)","Industrielle (grandes usines)"], a:[0,1],
+ e:"Coyoacán est un quartier résidentiel plutôt aisé, très visité pour ses places, ses cafés et ses musées."},
+{m:'quartiers', t:'multi', q:"Quels sont les trois lieux de commandement de Mexico ? (plusieurs réponses)", c:["Le Zócalo","Le Paseo de la Reforma","Santa Fe","Coyoacán","Iztapalapa"], a:[0,1,2],
+ e:"Le Zócalo concentre le pouvoir politique ; le Paseo de la Reforma et Santa Fe, le pouvoir économique."},
+{m:'quartiers', t:'mcq', q:"« Je vois des tours de bureaux, donc je suis forcément au centre. » Pourquoi est-ce faux à Mexico ?", c:["Santa Fe, en périphérie, a aussi des tours de bureaux","Toutes les tours de bureaux de Mexico sont en périphérie","Le centre de Mexico ne compte aucune tour de bureaux"], a:0,
+ e:"Les tours ne suffisent pas : il faut aussi savoir où est le quartier. Reforma est au centre, Santa Fe en périphérie."},
+{m:'quartiers', t:'mcq', q:"Coyoacán prouve, lui aussi, que Mexico s'étale. Pourquoi ?", c:["C'était un village que la ville a rattrapé en grandissant","On y construit des tours de bureaux de plus en plus hautes chaque année","Ses habitants partent tous vivre à la campagne"], a:0,
+ e:"En s'étalant, la ville a englobé d'anciens villages : Coyoacán est aujourd'hui un quartier de Mexico."},
+{m:'quartiers', t:'mcq', q:"Quel problème touche particulièrement Iztapalapa ?", c:["Le manque d'eau potable","La fermeture des sièges sociaux","Le trop grand nombre de touristes"], a:0,
+ e:"Iztapalapa est très peuplée et mal desservie : une partie des habitants n'a de l'eau que par camion-citerne ou quelques jours par semaine."},
+{m:'quartiers', t:'mcq', q:"Une habitante de San Buenaventura travaille sur le Paseo de la Reforma. Que vit-elle chaque jour ?", c:["Un long trajet en bus et en métro, souvent dans les embouteillages","Un court trajet à pied, car ses bureaux sont dans son quartier","Aucun trajet, car elle travaille sans jamais sortir de son lotissement"], a:0,
+ e:"Le lotissement est loin des emplois : ce sont les mobilités quotidiennes qui relient la périphérie aux centres."},
+{m:'quartiers', t:'mcq', q:"À Santa Fe, quel contraste montre la ségrégation socio-spatiale ?", c:["Des résidences de luxe juste à côté de quartiers pauvres","Des tours de bureaux à côté d'un grand centre commercial","Des hôtels internationaux à côté de plusieurs ambassades"], a:0,
+ e:"La ségrégation, c'est la séparation des riches et des pauvres : à Santa Fe, ils vivent côte à côte sans se mélanger."},
+{m:'quartiers', t:'mcq', q:"Sur quoi le quartier d'affaires de Santa Fe a-t-il été construit ?", c:["Sur d'anciennes mines de sable et des décharges","Sur les ruines de Tenochtitlan, l'ancienne capitale aztèque","Sur d'anciens champs de maïs et des fermes"], a:0,
+ e:"Santa Fe a remplacé d'anciennes mines de sable, puis des décharges, à l'ouest de la ville."},
+{m:'quartiers', t:'mcq', q:"Près du Zócalo, quelles ruines rappellent que Mexico a été construite sur Tenochtitlan, la capitale aztèque ?", c:["Le Templo Mayor","La Casa Azul","L'Ange de l'Indépendance"], a:0,
+ e:"Le Templo Mayor était le grand temple de Tenochtitlan. La Casa Azul est à Coyoacán, l'Ange de l'Indépendance sur Reforma."},
+{m:'quartiers', t:'multi', q:"Qui rencontre-t-on surtout sur le Paseo de la Reforma en semaine ? (plusieurs réponses)", c:["Des employés de bureau et des cadres","Des touristes et des voyageurs d'affaires","Des agriculteurs venus vendre leur récolte"], a:[0,1],
+ e:"Bureaux, hôtels et ambassades attirent employés, cadres, touristes et voyageurs d'affaires."},
+{m:'quartiers', t:'mcq', q:"Qui habite surtout à Iztapalapa ?", c:["Des familles modestes, souvent des travailleurs aux longs trajets","Des familles très aisées, dans des résidences fermées","Surtout des étudiants étrangers venus étudier dans les grandes universités"], a:0,
+ e:"Iztapalapa est un quartier populaire : beaucoup d'habitants travaillent loin et passent longtemps dans les transports."},
+{m:'quartiers', t:'sort', q:"Classe chaque quartier selon ce qui le caractérise le mieux.", cats:["Lieu de commandement","Habitat aisé et tourisme","Habitat modeste"],
+ items:[["Le Zócalo",0],["Le Paseo de la Reforma",0],["Santa Fe",0],["Coyoacán",1],["Iztapalapa",2],["San Buenaventura",2]],
+ e:"Santa Fe a aussi des résidences de luxe, mais c'est d'abord un lieu de commandement économique."},
+{m:'quartiers', t:'order', q:"Range ces quartiers du plus proche au plus éloigné du Zócalo : touche-les dans l'ordre.", items:["Le Paseo de la Reforma","Coyoacán","San Buenaventura"],
+ e:"Reforma est au centre, Coyoacán dans la ville au sud, San Buenaventura hors de la ville de Mexico, loin à l'est."},
+{m:'quartiers', t:'schema', q:"Sur le schéma, clique sur le Zócalo.", target:'zocalo', e:"Le Zócalo est au cœur du centre historique."},
+{m:'quartiers', t:'schema', q:"Sur le schéma, clique sur le Paseo de la Reforma.", target:'reforma', e:"Le Paseo de la Reforma part du centre vers l'ouest."},
+{m:'quartiers', t:'schema', q:"Sur le schéma, clique sur Coyoacán.", target:'coyoacan', e:"Coyoacán est au sud, dans la ville de Mexico."},
+{m:'quartiers', t:'schema', q:"Sur le schéma, clique sur Iztapalapa.", target:'iztapalapa', e:"Iztapalapa s'étend à l'est et au sud-est."},
+{m:'quartiers', t:'schema', q:"Sur le schéma, clique sur Santa Fe.", target:'santafe', e:"Santa Fe est à l'ouest, en périphérie."},
+{m:'quartiers', t:'schema', q:"Sur le schéma, clique sur San Buenaventura.", target:'sanbuena', e:"San Buenaventura est loin à l'est, hors de la ville de Mexico, dans l'agglomération."},
+
+/* ---------- LIRE UNE CARTE ---------- */
+{m:'carte', t:'mcq', q:"Sur une carte du taux d'urbanisation, que montrent les couleurs ?", c:["La part de la population qui vit en ville dans chaque pays","Le nombre total d'habitants de chaque pays","La richesse moyenne des habitants de chaque pays, en dollars par an"], a:0,
+ e:"Plus la couleur est foncée, plus la part de citadins est forte. On lit toujours la légende avant de répondre."},
+{m:'carte', t:'mcq', q:"Sur la même carte, que montrent les cercles noirs de tailles différentes ?", c:["Les mégapoles : plus le cercle est grand, plus elle est peuplée","Les capitales : plus le cercle est grand, plus le pays est vaste","Les grands ports : plus le cercle est grand, plus il est actif"], a:0,
+ e:"Des cercles de taille proportionnelle : la taille indique le nombre d'habitants de chaque mégapole."},
+{m:'carte', t:'mcq', q:"Quels sont les deux continents les moins urbanisés ?", c:["L'Afrique et l'Asie","L'Europe et l'Amérique","L'Asie et l'Océanie"], a:0,
+ e:"En Afrique et en Asie, une grande partie de la population vit encore à la campagne : les couleurs y sont plus claires."},
+{m:'carte', t:'mcq', q:"Quel continent compte le plus de mégapoles ?", c:["L'Asie","L'Amérique","L'Europe","L'Afrique"], a:0,
+ e:"La plupart des cercles noirs sont en Asie : Tokyo, Delhi, Shanghai, Bombay…"},
+{m:'carte', t:'mcq', q:"Lequel de ces continents fait partie des plus urbanisés ?", c:["L'Amérique","L'Afrique","L'Asie"], a:0, tol:1,
+ e:"En Amérique, la grande majorité des habitants vit en ville : les couleurs y sont foncées."},
+{m:'carte', t:'mcq', q:"L'Asie compte le plus de mégapoles. Est-elle pour autant le continent le plus urbanisé ?", c:["Non : une grande partie de ses habitants vit encore à la campagne","Oui : avoir le plus de mégapoles prouve qu'elle est la plus urbanisée","Oui : presque tous les Asiatiques vivent dans une mégapole"], a:0,
+ e:"Il ne faut pas confondre le nombre de grandes villes et la part de citadins. Pour justifier, cite les couleurs claires de l'Asie sur la carte."},
+{m:'carte', t:'mcq', q:"Où la croissance urbaine est-elle aujourd'hui la plus rapide ?", c:["En Afrique et en Asie","En Europe et en Amérique du Nord","En Océanie"], a:0,
+ e:"Les villes d'Afrique et d'Asie grandissent le plus vite : exode rural et forte croissance de la population."},
+{m:'carte', t:'mcq', q:"Aujourd'hui, quelle part de l'humanité vit en ville ?", c:["Plus de la moitié","Environ un quart","Presque tout le monde"], a:0,
+ e:"Depuis la fin des années 2000, plus d'un être humain sur deux vit en ville."},
+{m:'carte', t:'mcq', q:"Où se situe Mexico ?", c:["Au Mexique, en Amérique","Au Mexique, en Asie","En Espagne, au sud de l'Europe"], a:0,
+ e:"Mexico est la capitale du Mexique, en Amérique. C'est la première chose à écrire dans ton introduction."},
+{m:'carte', t:'mcq', q:"Pour justifier une réponse à l'aide d'une carte, que faut-il faire ?", c:["Citer la couleur ou le symbole de la légende qui le prouve","Donner ton avis personnel sur le continent étudié et ses habitants","Recopier le titre et la date de la carte"], a:0,
+ e:"Justifier, c'est prouver : « L'Asie est en couleur claire, donc une grande partie de ses habitants vit à la campagne. »"},
+
+/* ---------- LIRE UN PAYSAGE ---------- */
+{m:'paysage', t:'mcq', q:"Sur une photographie, tu vois des hôtels très hauts au bord d'une plage, des piscines et un port de plaisance. Quelle est la fonction dominante ?", c:["Touristique","Industrielle","Politique"], a:0,
+ e:"Hôtels, piscines, plage aménagée, port de plaisance : tous ces indices montrent un espace fait pour accueillir des vacanciers."},
+{m:'paysage', t:'multi', q:"Quels indices montrent la fonction touristique d'un littoral ? (plusieurs réponses)", c:["Des hôtels","Des piscines et une plage aménagée","Un port de plaisance","Des usines et des cheminées"], a:[0,1,2],
+ e:"Pour justifier une fonction, on cite des indices visibles sur la photo, au moins deux."},
+{m:'paysage', t:'multi', q:"Dans une station balnéaire, qui y travaille ? (plusieurs réponses)", c:["Un serveur de restaurant","Une femme de chambre d'hôtel","Un moniteur de plongée","Un touriste en vacances"], a:[0,1,2],
+ e:"Le touriste y séjourne, il n'y travaille pas. Serveurs, personnel d'hôtel et moniteurs vivent du tourisme."},
+{m:'paysage', t:'mcq', q:"Tu vois des tours de verre, des sièges de banques et de grandes entreprises, des gens en costume. Quelle fonction ?", c:["Les affaires (décisions économiques)","Résidentielle","Touristique (accueil des visiteurs et des congrès)"], a:0,
+ e:"C'est le paysage d'un quartier d'affaires, comme le Paseo de la Reforma ou Santa Fe."},
+{m:'paysage', t:'mcq', q:"Tu vois des milliers de maisons identiques, très peu de commerces et aucun bureau. Quelle fonction ?", c:["Résidentielle (on y habite)","Commerciale (on y fait ses achats)","Industrielle (on y fabrique des produits)"], a:0,
+ e:"Des logements et presque rien d'autre : un quartier-dortoir, comme San Buenaventura."},
+{m:'paysage', t:'mcq', q:"Tu vois un palais gouvernemental, des drapeaux et des gardes en uniforme. Quelle fonction ?", c:["Politique","Commerciale","Industrielle"], a:0,
+ e:"Ce sont les indices du pouvoir politique, comme le Palais national sur le Zócalo."},
+{m:'paysage', t:'mcq', q:"Tu vois des entrepôts, des cheminées et de nombreux camions. Quelle fonction ?", c:["Industrielle","Touristique","Résidentielle"], a:0,
+ e:"Usines, entrepôts et camions : on y produit et on y stocke des marchandises."},
+{m:'paysage', t:'mcq', q:"D'un côté d'un mur, une tour avec des piscines privées ; de l'autre, des maisons de briques serrées. Quelle notion cette photo illustre-t-elle ?", c:["La ségrégation socio-spatiale","La gentrification d'un quartier populaire","L'exode rural"], a:0,
+ e:"Riches et pauvres sont séparés, ici par un simple mur : c'est la ségrégation socio-spatiale."},
+{m:'paysage', t:'mcq', q:"Sur une colline, de petites maisons inachevées, des rues en terre et un camion-citerne. De quel type de quartier s'agit-il ?", c:["Un quartier populaire de périphérie","Un quartier d'affaires du centre","Un centre historique visité par les touristes"], a:0,
+ e:"Maisons construites par les habitants, rues non goudronnées, eau livrée par camion : un quartier pauvre de périphérie. Sur les pentes, les glissements de terrain sont un risque."},
+{m:'paysage', t:'mcq', q:"Pour décrire un paysage, par quoi commence-t-on ?", c:["Par les plans : premier plan, second plan, arrière-plan","Par ton avis personnel sur la beauté du lieu et ses couleurs","Par la date et le nom du photographe"], a:0,
+ e:"On décrit ce qu'on voit, plan par plan, avant d'expliquer la fonction de l'espace."},
+
+/* ---------- LA RÉPONSE ORGANISÉE (HAMBURGER) ---------- */
+{m:'hamburger', t:'sort', q:"Dans quelle partie du hamburger places-tu chaque phrase ?", cats:["Introduction","Partie 1 : centres","Partie 2 : périphéries"],
+ items:[["Mexico est la capitale du Mexique, en Amérique.",0],["Une mégapole est une agglomération de plus de 10 millions d'habitants.",0],
+  ["Sur le Zócalo, le Palais national montre que le centre concentre le pouvoir politique.",1],["Chaque matin, des millions d'habitants des périphéries rejoignent les centres pour travailler.",1],
+  ["À Iztapalapa, quartier populaire très dense, beaucoup d'habitants manquent d'eau.",2],["À San Buenaventura, des milliers de maisons identiques ont remplacé des champs.",2]],
+ e:"Introduction : situer, définir, annoncer le plan. Partie 1 : les centres, les lieux de commandement et les mobilités. Partie 2 : les quartiers de la périphérie et l'étalement."},
+{m:'hamburger', t:'sort', q:"Cette phrase a-t-elle sa place dans ta réponse ? Où ?", cats:["Partie 2","Conclusion","Hors sujet"],
+ items:[["Coyoacán, ancien village rattrapé par la ville, prouve que Mexico s'étale.",0],["À Santa Fe, des résidences fermées de luxe côtoient des quartiers pauvres.",0],
+  ["Comme Mexico, de nombreuses villes du monde s'étalent : l'urbanisation touche toute la planète.",1],["Aujourd'hui, plus de la moitié de l'humanité vit en ville.",1],
+  ["Frida Kahlo a peint de nombreux autoportraits.",2],["Cancún est une station balnéaire au bord de la mer des Caraïbes.",2]],
+ e:"Une information juste peut être hors sujet : la peinture de Frida Kahlo ou Cancún ne disent rien de l'organisation de Mexico."},
+{m:'hamburger', t:'multi', q:"Que doit contenir ton introduction ? (plusieurs réponses)", c:["Situer Mexico : pays, continent","Expliquer les mots urbanisation et mégapole","Annoncer le plan : les centres, puis les périphéries","Décrire en détail les quatre quartiers de la périphérie"], a:[0,1,2],
+ e:"Les quartiers se décrivent dans les parties. L'introduction situe, définit et annonce le plan."},
+{m:'hamburger', t:'mcq', q:"Dans quelle partie décris-tu les mobilités quotidiennes entre centres et périphéries ?", c:["Dans la partie 1, avec les centres","Dans l'introduction","Dans la conclusion, pour élargir au monde entier"], a:0,
+ e:"Ton hamburger les place en partie 1 : chaque jour, les habitants des périphéries viennent travailler dans les centres."},
+{m:'hamburger', t:'mcq', q:"Dans quelle partie prouves-tu que Mexico connaît un étalement urbain ?", c:["Dans la partie 2, avec les périphéries","Dans la partie 1, avec les centres","Dans l'introduction, avec la définition des mots"], a:0,
+ e:"L'étalement se voit en périphérie : Coyoacán rattrapé par la ville, San Buenaventura construit sur des champs."},
+{m:'hamburger', t:'mcq', q:"Que montres-tu dans la conclusion ?", c:["Que l'urbanisation et l'étalement urbain touchent toute la planète","Un nouveau quartier de Mexico qui n'a pas encore été décrit dans la copie","Le résumé de la vie de Frida Kahlo et de son œuvre"], a:0,
+ e:"La conclusion élargit : Mexico n'est pas un cas isolé, la plupart des grandes villes du monde grandissent et s'étalent."},
+{m:'hamburger', t:'mcq', q:"Quelle phrase est la plus précise pour décrire le centre ?", c:["Sur le Zócalo, le Palais national abrite le pouvoir politique.","Au centre, il y a beaucoup de bâtiments très importants et du monde.","Le centre de Mexico est vraiment très beau et vraiment très grand."], a:0,
+ e:"Une phrase précise nomme un lieu (le Zócalo), un indice (le Palais national) et ce qu'il prouve (le pouvoir politique)."},
+{m:'hamburger', t:'mcq', q:"Quelle phrase est la plus précise pour décrire les mobilités ?", c:["Les habitants de San Buenaventura font chaque jour de longs trajets pour travailler.","Les gens bougent énormément dans toute la ville de Mexico, à toute heure du jour et de la nuit.","Il y a des voitures, des bus et beaucoup de bruit dans toutes les rues."], a:0,
+ e:"On attend un quartier précis, un type de déplacement et sa raison."},
+{m:'hamburger', t:'mcq', q:"Quelle phrase prouve le mieux l'étalement urbain ?", c:["Coyoacán, autrefois un village, a été rattrapé par la ville.","La ville devient de plus en plus grande, elle grandit vraiment beaucoup.","Mexico est une ville énorme où vivent vraiment beaucoup trop de gens."], a:0,
+ e:"Prouver, c'est donner un exemple étudié en classe, pas répéter l'idée."},
+{m:'hamburger', t:'mcq', q:"Le sujet demande de montrer comment l'étalement urbain renforce les inégalités. Quelle phrase y répond le mieux ?", c:["Les plus pauvres vivent loin des emplois et perdent des heures dans les transports, alors que les plus aisés peuvent habiter près des quartiers d'affaires.","La ville de Mexico s'étale de plus en plus chaque année, donc il y a forcément de très grandes inégalités entre tous ses habitants, riches comme pauvres.","Les inégalités existent dans toutes les grandes villes du monde, et Mexico est une très grande ville d'Amérique, l'une des plus peuplées de toute la planète."], a:0,
+ e:"Il faut un lien de cause : vivre loin coûte du temps et de l'argent, et ce sont surtout les plus modestes qui sont repoussés loin."},
+{m:'hamburger', t:'order', q:"Remets ces phrases dans l'ordre de ta réponse organisée : touche-les dans l'ordre.", items:["Mexico, capitale du Mexique, est une mégapole de plus de 10 millions d'habitants.","Sur le Zócalo, le Palais national concentre le pouvoir politique.","À San Buenaventura, des lotissements ont remplacé des champs.","L'étalement urbain touche toutes les grandes villes du monde."],
+ e:"Introduction → partie 1 (centres) → partie 2 (périphéries) → conclusion."}
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+const VER='défi Mexico · v1';
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);const t=a[i];a[i]=a[j];a[j]=t;}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MODN={}; MODS.forEach(m=>MODN[m.id]=m);
+BANK.forEach((q,i)=>q.id=i);
+
+/* meilleurs scores (sur cet appareil) */
+const KEY='defiMexico_v1'; let BEST={};
+try{ BEST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ BEST={}; }
+function saveBest(mod,pct){ if(!(BEST[mod]>=pct)){ BEST[mod]=pct; try{ localStorage.setItem(KEY,JSON.stringify(BEST)); }catch(e){} } }
+
+/* préparation d'une question : mélange des propositions */
+function prep(q){
+  const o={...q};
+  if(q.t==='mcq'||q.t==='multi'){
+    const idx=shuffle(q.c.map((_,i)=>i));
+    o.c=idx.map(i=>q.c[i]);
+    o.a = q.t==='mcq' ? idx.indexOf(q.a) : q.a.map(a=>idx.indexOf(a));
+  }
+  if(q.t==='sort') o.items=shuffle(q.items);
+  if(q.t==='order') o.shown=shuffle(q.items);
+  return o;
+}
+
+/* ---------- schéma de Mexico ---------- */
+function schemaSVG(mode, target, picked){
+  let s='<svg class="sch" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">';
+  s+='<ellipse class="ring3" cx="330" cy="215" rx="300" ry="170"/>';
+  s+='<ellipse class="ring2" cx="315" cy="215" rx="225" ry="135"/>';
+  s+='<ellipse class="ring1" cx="300" cy="200" rx="62" ry="42"/>';
+  s+='<text class="rl" x="300" y="152" text-anchor="middle">Centre</text>';
+  s+='<text class="rl" x="315" y="98" text-anchor="middle">Ville de Mexico</text>';
+  s+='<text class="rl" x="330" y="62" text-anchor="middle">Agglomération (État de Mexico)</text>';
+  s+='<g transform="translate(600,40)"><path d="M0,-22 L7,0 L0,-6 L-7,0 Z" fill="#1c2133"/><text class="nord" x="0" y="16" text-anchor="middle">N</text></g>';
+  s+='<text class="note" x="20" y="392">Schéma simplifié, pas à l\'échelle</text>';
+  QORDER.forEach(k=>{ const p=QU[k];
+    let cls='pt';
+    if(mode==='reveal'){ if(k===target) cls+=' ok'; else if(k===picked) cls+=' ko'; }
+    if(mode==='pick') s+='<circle class="hit" data-k="'+k+'" cx="'+p.x+'" cy="'+p.y+'" r="26"/>';
+    if(mode==='reveal' && k===target) s+='<circle class="ring-ok" cx="'+p.x+'" cy="'+p.y+'" r="17"/>';
+    s+='<circle class="'+cls+'" cx="'+p.x+'" cy="'+p.y+'" r="9"/>';
+    if(mode==='fiche' || (mode==='reveal' && (k===target||k===picked))){
+      const right = p.x>500, up = k==='reforma';
+      s+='<text class="lb" x="'+(p.x+(right?-14:14))+'" y="'+(p.y+(up?-12:5))+'" text-anchor="'+(right?'end':'start')+'">'+esc(p.N.replace(/^Le /,''))+'</text>';
+    }
+  });
+  return s+'</svg>';
+}
+
+/* ---------- accueil ---------- */
+function home(){
+  const b=id=>BEST[id]!=null?'<span class="best">Meilleur score : '+BEST[id]+' %</span>':'';
+  app.innerHTML='<div class="screen">'
+   +'<header class="card"><div class="kicker"><span class="flag"><i></i><i></i><i></i></span>Géographie 4e · Urbanisation</div>'
+   +'<h1>Défi Mexico</h1><p class="lead">Centres et périphéries d\'une mégapole. Révise les mots du cours, les six quartiers, la lecture de carte et de paysage, puis la réponse organisée. Chaque réponse est expliquée, et tes erreurs reviennent à la fin.</p></header>'
+   +'<div class="mods">'
+   +'<button class="mod fiche" data-f="1"><span class="ic">📖</span><span><b>Les fiches</b><small>Les six quartiers sur un schéma, le plan du hamburger, les mots à connaître. À lire avant de jouer, et pour l\'EPI.</small></span></button>'
+   +MODS.map(m=>'<button class="mod" data-m="'+m.id+'"><span class="ic">'+m.ic+'</span><span><b>'+m.N+'</b><small>'+m.d+' ('+BANK.filter(q=>q.m===m.id).length+' questions)</small>'+b(m.id)+'</span></button>').join('')
+   +'<button class="mod big" data-m="all"><span class="ic">🏆</span><span><b>Le défi complet</b><small>20 questions tirées de tous les modules, comme une évaluation.</small>'+b('all')+'</span></button>'
+   +'</div><div class="ver">'+VER+'</div></div>';
+  app.querySelector('.mods').addEventListener('click',e=>{ const t=e.target.closest('.mod'); if(!t) return; if(t.dataset.f) fiches('quartiers'); else start(t.dataset.m); });
+  window.scrollTo(0,0);
+}
+
+let S=null;
+function start(mod){
+  let list = mod==='all' ? shuffle(BANK).filter((q,i,arr)=>q.t!=='schema' || arr.filter(x=>x.t==='schema').indexOf(q)<2).slice(0,20) : shuffle(BANK.filter(q=>q.m===mod));
+  S={mod, list:list.map(prep), i:0, score:0, missed:[], phase:'main', retry:[], ri:0, rok:0};
+  renderQ();
+}
+function cur(){ return S.phase==='main' ? S.list[S.i] : S.retry[S.ri]; }
+
+function renderQ(){
+  const q=cur(); S.done=false;
+  const tot=S.phase==='main'?S.list.length:S.retry.length, idx=S.phase==='main'?S.i:S.ri, sc=S.phase==='main'?S.score:S.rok;
+  app.innerHTML='<div class="screen"><div class="top"><button class="ico" id="quit" title="Accueil">←</button><div class="prog"><div class="bar" style="width:'+Math.round(idx/tot*100)+'%"></div></div><div class="sc">'+sc+' pt'+(sc>1?'s':'')+'</div></div>'
+   +'<div class="meta"><span class="chip M">'+MODN[q.m].ic+' '+MODN[q.m].N+'</span>'+(S.phase==='retry'?'<span class="chip R">Deuxième chance</span>':'')+'<span class="qn">'+(idx+1)+' / '+tot+'</span></div>'
+   +'<div class="card"><div class="qtext">'+esc(q.q)+'</div>'+(q.t==='multi'?'<span class="multi-note">⚑ Plusieurs réponses : coche toutes les bonnes</span>':'')
+   +'<div class="qvis" id="vis"></div><div id="ans"></div><div class="expl" id="expl"></div><div class="nav"><button class="btn" id="act" hidden>Suivant →</button></div></div>'
+   +'<div class="ver">'+VER+'</div></div>';
+  $('quit').addEventListener('click',home);
+  $('act').addEventListener('click',()=>{ if(S.phase==='main') S.i++; else S.ri++; next(); });
+  const ans=$('ans'), vis=$('vis');
+  if(q.t==='mcq'){
+    ans.innerHTML='<div class="opts">'+q.c.map((c,k)=>'<button class="opt" data-k="'+k+'"><span class="olet">'+'ABCDE'[k]+'</span><span>'+esc(c)+'</span></button>').join('')+'</div>';
+    ans.querySelector('.opts').addEventListener('click',e=>{ const b=e.target.closest('.opt'); if(!b||S.done) return; const k=+b.dataset.k, ok=k===q.a;
+      ans.querySelectorAll('.opt').forEach((el,j)=>{ el.disabled=true; if(j===q.a) el.classList.add('good'); else if(j===k) el.classList.add('bad'); });
+      finish(ok, ok?'':'La bonne réponse : « '+q.c[q.a]+' ».'); });
+  }
+  else if(q.t==='multi'){
+    const sel=new Set();
+    ans.innerHTML='<div class="opts">'+q.c.map((c,k)=>'<button class="opt" data-k="'+k+'"><span class="box"></span><span>'+esc(c)+'</span></button>').join('')+'</div><div class="row"><span class="hint">Coche puis valide.</span><button class="btn" id="mok" disabled>Valider</button></div>';
+    ans.querySelector('.opts').addEventListener('click',e=>{ const b=e.target.closest('.opt'); if(!b||S.done) return; const k=+b.dataset.k; if(sel.has(k)) sel.delete(k); else sel.add(k); b.classList.toggle('sel'); b.querySelector('.box').textContent=sel.has(k)?'✓':''; $('mok').disabled=!sel.size; });
+    $('mok').addEventListener('click',()=>{ if(S.done||!sel.size) return; const A=new Set(q.a); const ok=A.size===sel.size && [...A].every(a=>sel.has(a));
+      ans.querySelectorAll('.opt').forEach((el,j)=>{ el.disabled=true; el.classList.remove('sel'); const box=el.querySelector('.box');
+        if(A.has(j)&&sel.has(j)){ el.classList.add('good'); box.textContent='✓'; } else if(!A.has(j)&&sel.has(j)){ el.classList.add('bad'); box.textContent='✗'; } else if(A.has(j)){ el.classList.add('miss'); box.textContent=''; } });
+      $('mok').closest('.row').remove();
+      finish(ok, ok?'':'Bonnes réponses : '+q.a.slice().sort().map(a=>'« '+q.c[a]+' »').join(', ')+'.'); });
+  }
+  else if(q.t==='sort'){
+    const ch={};
+    ans.innerHTML='<div class="srt">'+q.items.map((it,i)=>'<div class="srow" data-i="'+i+'"><div class="st">'+esc(it[0])+'</div><div class="scats">'+q.cats.map((c,k)=>'<button class="scat" data-k="'+k+'">'+esc(c)+'</button>').join('')+'</div></div>').join('')+'</div><div class="row"><span class="hint" id="sh">Choisis une case pour chaque ligne.</span><button class="btn" id="sok" disabled>Valider</button></div>';
+    ans.querySelector('.srt').addEventListener('click',e=>{ const b=e.target.closest('.scat'); if(!b||S.done) return; const row=b.closest('.srow'), i=+row.dataset.i; ch[i]=+b.dataset.k;
+      row.querySelectorAll('.scat').forEach(x=>x.classList.toggle('on', x===b)); $('sok').disabled=Object.keys(ch).length<q.items.length; });
+    $('sok').addEventListener('click',()=>{ if(S.done) return; let good=0;
+      ans.querySelectorAll('.srow').forEach(row=>{ const i=+row.dataset.i, it=q.items[i], ok=ch[i]===it[1]; if(ok) good++;
+        row.classList.add(ok?'good':'bad'); row.querySelectorAll('.scat').forEach(x=>x.disabled=true); if(!ok) row.insertAdjacentHTML('beforeend','<div class="corr">→ '+esc(q.cats[it[1]])+'</div>'); });
+      $('sok').closest('.row').remove();
+      const ok=good===q.items.length; finish(ok, ok?'':good+' sur '+q.items.length+' bien classés.'); });
+  }
+  else if(q.t==='order'){
+    let seq=[];
+    const paint=()=>{ ans.innerHTML='<div class="ord">'+q.shown.map(t=>{ const p=seq.indexOf(t); return '<button class="oitem'+(p>=0?' on':'')+'" data-t="'+esc(t)+'"><span class="orank">'+(p>=0?p+1:'')+'</span><span>'+esc(t)+'</span></button>'; }).join('')+'</div>'
+      +'<div class="row"><button class="btn ghost" id="oclr">Effacer</button><button class="btn" id="ook"'+(seq.length<q.items.length?' disabled':'')+'>Valider</button></div>';
+      ans.querySelector('.ord').addEventListener('click',e=>{ const b=e.target.closest('.oitem'); if(!b||S.done) return; const t=b.dataset.t, p=seq.indexOf(t); if(p>=0) seq.splice(p,1); else seq.push(t); paint(); });
+      $('oclr').addEventListener('click',()=>{ if(S.done) return; seq=[]; paint(); });
+      $('ook').addEventListener('click',()=>{ if(S.done||seq.length<q.items.length) return; const ok=q.items.every((t,i)=>seq[i]===t);
+        ans.querySelectorAll('.oitem').forEach(b=>{ b.disabled=true; const t=b.dataset.t; b.classList.add(seq.indexOf(t)===q.items.indexOf(t)?'good':'bad'); });
+        ans.querySelector('.row').remove();
+        finish(ok, ok?'':'Le bon ordre : '+q.items.map((t,i)=>(i+1)+'. '+t).join('  ')); }); };
+    paint();
+  }
+  else if(q.t==='schema'){
+    vis.innerHTML='<div class="schwrap">'+schemaSVG('pick')+'</div>';
+    ans.innerHTML='<p class="hint">Clique sur un des six points.</p>';
+    vis.querySelector('svg').addEventListener('click',e=>{ const h=e.target.closest('.hit'); if(!h||S.done) return; const k=h.dataset.k, ok=k===q.target;
+      vis.innerHTML='<div class="schwrap">'+schemaSVG('reveal',q.target,k)+'</div>'; ans.innerHTML='';
+      finish(ok, ok?'':'Tu as cliqué sur '+QU[k].N+'.'); });
+  }
+  window.scrollTo(0,0);
+}
+
+function finish(ok, detail){
+  const q=cur(); S.done=true;
+  if(S.phase==='main'){ if(ok) S.score++; else S.missed.push(q); } else { if(ok) S.rok++; q._ok=ok; }
+  const ex=$('expl'); ex.className='expl show '+(ok?'okk':'noo');
+  ex.innerHTML='<div class="verdict">'+(ok?'✔ Bravo !':'✘ Pas tout à fait.')+(detail?' <span>'+esc(detail)+'</span>':'')+'</div><p>'+esc(q.e)+'</p>';
+  const last = S.phase==='main' ? S.i+1>=S.list.length : S.ri+1>=S.retry.length;
+  const act=$('act'); act.hidden=false; act.textContent = last ? (S.phase==='main'&&S.missed.length?'Deuxième chance →':'Voir mon bilan →') : 'Suivant →';
+  const v=S.phase==='main'?S.score:S.rok; document.querySelector('.top .sc').textContent=v+' pt'+(v>1?'s':'');
+  setTimeout(()=>ex.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+}
+function next(){
+  if(S.phase==='main'){ if(S.i<S.list.length) return renderQ(); if(S.missed.length) return retryIntro(); return end(); }
+  if(S.ri<S.retry.length) return renderQ(); end();
+}
+function retryIntro(){
+  S.retry=S.missed.map(q=>prep(BANK[q.id])); S.phase='retry'; S.ri=0; S.rok=0;
+  app.innerHTML='<div class="screen"><div class="card center"><div class="kicker">Deuxième chance</div><h1>'+S.score+' / '+S.list.length+'</h1>'
+   +'<p class="lead">'+S.retry.length+' question'+(S.retry.length>1?'s':'')+' ratée'+(S.retry.length>1?'s':'')+'. Elles reviennent maintenant, avec les propositions dans un autre ordre. Relis bien les explications : c\'est là qu\'on retient.</p>'
+   +'<div class="row c"><button class="btn big" id="rgo">Je retente ▶</button><button class="btn ghost" id="rskip">Voir mon bilan</button></div></div></div>';
+  $('rgo').addEventListener('click',renderQ); $('rskip').addEventListener('click',()=>{ S.retry=[]; end(); });
+  window.scrollTo(0,0);
+}
+function end(){
+  const n=S.list.length, pct=Math.round(S.score/n*100); saveBest(S.mod,pct);
+  const still=S.retry.filter(q=>!q._ok);
+  const msg = pct>=90?"Excellent : tu es prêt·e pour l'évaluation.":pct>=70?"Bon travail. Revois les quelques points ratés.":pct>=50?"C'est en cours : relis les fiches, puis rejoue.":"Commence par les fiches, puis rejoue ce module.";
+  app.innerHTML='<div class="screen"><div class="card center endc"><div class="kicker">Bilan · '+(S.mod==='all'?'Défi complet':MODN[S.mod].N)+'</div><div class="big">'+S.score+'<small> / '+n+'</small></div><div class="pct">'+pct+' %</div><p class="lead">'+msg+'</p>'
+   +(S.retry.length?'<p>Deuxième chance : <b>'+S.rok+' / '+S.retry.length+'</b> rattrapée'+(S.rok>1?'s':'')+'.</p>':'')
+   +(still.length?'<div class="rev"><h3>À revoir</h3>'+still.map(q=>'<div class="ri"><b>'+esc(q.q)+'</b>'+esc(q.e)+'</div>').join('')+'</div>':'')
+   +'<div class="row c"><button class="btn big" id="again">Rejouer</button><button class="btn ghost" id="fic">Les fiches</button><button class="btn ghost" id="hom">Accueil</button></div></div><div class="ver">'+VER+'</div></div>';
+  $('again').addEventListener('click',()=>start(S.mod)); $('fic').addEventListener('click',()=>fiches('quartiers')); $('hom').addEventListener('click',home);
+  window.scrollTo(0,0);
+}
+
+/* ---------- fiches ---------- */
+const VOC=[["Urbanisation","Hausse de la part de la population qui vit en ville."],["Taux d'urbanisation","Part des habitants d'un pays qui vivent en ville, en %."],["Mégapole","Agglomération de plus de 10 millions d'habitants."],["Agglomération","Ville-centre et communes qui l'entourent sans coupure."],["Exode rural","Départ durable des habitants des campagnes vers les villes."],["Mobilités quotidiennes","Déplacements répétés chaque jour : travail, école, courses."],["Étalement urbain","Extension de la ville sur les campagnes qui l'entourent."],["Ségrégation socio-spatiale","Séparation des habitants en quartiers différents selon leur richesse."],["Gentrification","Arrivée d'habitants aisés dans un quartier populaire rénové, qui en chassent peu à peu les anciens habitants."],["Quartier-dortoir","Quartier où l'on habite mais où il y a peu d'emplois."],["Lieu de commandement","Lieu où se prennent des décisions politiques ou économiques importantes."],["Fonction","Activité principale d'un espace : résidentielle, commerciale, d'affaires, politique, touristique, culturelle, industrielle."]];
+function fiches(tab){
+  app.innerHTML='<div class="screen"><div class="top"><button class="ico" id="back">←</button><div class="ttl">Les fiches</div></div>'
+   +'<div class="tabs"><button data-t="quartiers">🏙️ Les six quartiers</button><button data-t="hamburger">🍔 Le hamburger</button><button data-t="mots">🔤 Les mots</button></div><div id="fc"></div><div class="ver">'+VER+'</div></div>';
+  $('back').addEventListener('click',home);
+  const show=t=>{ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+    if(t==='quartiers') $('fc').innerHTML='<div class="card"><h2>Mexico : deux quartiers du centre, quatre de la périphérie</h2><p class="lead sm">Pour chaque quartier : où il se trouve, ses fonctions, qui y vit ou y travaille, ce qu\'on y voit, et ce qu\'il prouve dans ta réponse organisée. C\'est aussi la base de ton étude de quartier pour l\'EPI.</p>'
+      +'<div class="schwrap">'+schemaSVG('fiche')+'</div>'
+      +'<div class="qgrid">'+QORDER.map(k=>{ const p=QU[k]; return '<div class="qc'+(p.zone==='Centre'?'':' per')+'"><div class="z">'+p.zone+' · '+esc(p.dir)+'</div><h3>'+esc(p.N)+'</h3><dl>'
+        +'<dt>Fonctions</dt><dd>'+esc(p.f)+'</dd><dt>Qui y vit, qui y travaille</dt><dd>'+esc(p.hab)+'</dd><dt>Ce qu\'on y voit</dt><dd>'+esc(p.voir)+'</dd><dt>À retenir</dt><dd>'+esc(p.enjeu)+'</dd><dt>Ce qu\'il prouve</dt><dd>'+esc(p.preuve)+'</dd></dl></div>'; }).join('')+'</div></div>';
+    else if(t==='hamburger') $('fc').innerHTML='<div class="card"><h2>La réponse organisée, c\'est un hamburger</h2><p class="lead sm">Sujet : décrire et expliquer l\'urbanisation et l\'organisation de la mégapole de Mexico. Avant de rendre ta copie, vérifie chaque case.</p><div class="ham">'
+      +'<div class="hb bun"><h3>Introduction</h3><ul class="chk"><li>Je situe Mexico : pays, continent.</li><li>J\'explique les mots urbanisation et mégapole.</li><li>J\'annonce mon plan : 1re partie les centres, 2e partie les périphéries.</li></ul></div>'
+      +'<div class="hb meat"><h3>Partie 1 · Les centres</h3><ul class="chk"><li>Je décris les deux quartiers du centre (fonctions, habitants) : le Zócalo et le Paseo de la Reforma.</li><li>Je prouve qu\'il existe trois lieux de commandement : Zócalo, Reforma, Santa Fe.</li><li>Je décris les mobilités quotidiennes, qui relient les centres et les périphéries.</li></ul></div>'
+      +'<div class="hb meat"><h3>Partie 2 · Les périphéries</h3><ul class="chk"><li>Je décris les quatre quartiers de la périphérie (fonctions, habitants) : Coyoacán, Iztapalapa, Santa Fe, San Buenaventura.</li><li>Je prouve que Mexico connaît un étalement urbain.</li><li>Je montre que l\'étalement renforce les inégalités : qui vit loin, qui manque d\'eau, qui fait de longs trajets.</li></ul></div>'
+      +'<div class="hb bun2"><h3>Conclusion</h3><ul class="chk"><li>J\'explique et je prouve que l\'urbanisation et l\'étalement urbain touchent toute la planète.</li></ul></div>'
+      +'<div class="hb"><h3>Dans toute la copie</h3><ul class="chk"><li>Chaque idée s\'appuie sur un exemple précis étudié en classe.</li><li>J\'utilise le vocabulaire du cours.</li><li>Je fais un paragraphe par partie et je relie mes idées (d\'abord, ensuite, de plus, enfin, donc).</li></ul></div>'
+      +'</div></div>';
+    else $('fc').innerHTML='<div class="card"><h2>Les mots à connaître</h2><div class="voc">'+VOC.map(v=>'<div><b>'+esc(v[0])+'</b> : '+esc(v[1])+'</div>').join('')+'</div></div>';
+  };
+  document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) show(b.dataset.t); });
+  show(tab||'quartiers'); window.scrollTo(0,0);
+}
+
+window.__DM={BANK,QU};
+home();
+})();
+
+</script>
+</body>
+</html>
